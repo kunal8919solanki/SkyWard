@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0e2a" />
+  <title>SkyWard — Aerial Guardian</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hud-score"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+        <div class="hud-combo hidden" id="hud-combo">
+          <span id="hud-combo-count">x0</span>
+          <div class="combo-bar"><div id="combo-fill" class="combo-fill"></div></div>
+        </div>
+      </div>
+      <div class="hud-center"><span id="hud-level" class="hud-level">WAVE 1</span></div>
+      <div class="hud-right">
+        <div id="hud-lives" class="hud-lives"></div>
+        <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="powerup-banner" class="powerup-banner hidden"></div>
+  </div>
+
+  <div id="menu" class="overlay menu-overlay">
+    <div class="menu-card">
+      <div class="logo"><div class="logo-ship"></div><h1 class="logo-title">Sky<span>Ward</span></h1><p class="logo-sub">Aerial Guardian</p></div>
+      <div class="menu-buttons">
+        <button id="btn-play" class="btn btn-primary">▶ &nbsp;Play</button>
+        <button id="btn-settings" class="btn btn-ghost">⚙ &nbsp;Settings</button>
+        <button id="btn-howto" class="btn btn-ghost">? &nbsp;How to Play</button>
+      </div>
+      <div class="menu-highscore"><span class="hud-label">BEST</span><span id="menu-highscore" class="menu-highscore-value">0</span></div>
+      <p class="version">SkyWard v1.0</p>
+    </div>
+  </div>
+
+  <div id="settings" class="overlay hidden">
+    <div class="panel-card">
+      <h2 class="panel-title">Settings</h2>
+      <div class="setting-row"><span class="setting-label">Sound Effects</span><label class="switch"><input type="checkbox" id="set-sound" checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">Music</span><label class="switch"><input type="checkbox" id="set-music" checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span class="setting-label">Difficulty</span><div class="segmented" id="set-difficulty">
+        <button data-diff="easy" class="seg-btn">Easy</button><button data-diff="normal" class="seg-btn active">Normal</button><button data-diff="hard" class="seg-btn">Hard</button>
+      </div></div>
+      <div class="setting-row"><span class="setting-label">Controls</span><div class="segmented" id="set-controls">
+        <button data-ctrl="touch" class="seg-btn active">Touch</button><button data-ctrl="keyboard" class="seg-btn">Keyboard</button>
+      </div></div>
+      <button id="btn-settings-back" class="btn btn-ghost btn-full">Back</button>
+    </div>
+  </div>
+
+  <div id="howto" class="overlay hidden">
+    <div class="panel-card">
+      <h2 class="panel-title">How to Play</h2>
+      <ul class="howto-list">
+        <li><b>Move</b> — drag / arrow keys / WASD</li>
+        <li><b>Shoot</b> — auto-fire (hold / space)</li>
+        <li><b>Goal</b> — survive waves, destroy enemies, grab power-ups</li>
+        <li><b>Combo</b> — chain kills without getting hit to multiply score</li>
+        <li><b>Shield</b> — collect blue shields for protection</li>
+      </ul>
+      <button id="btn-howto-back" class="btn btn-ghost btn-full">Back</button>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel-card">
+      <h2 class="panel-title">Paused</h2>
+      <button id="btn-resume" class="btn btn-primary btn-full">Resume</button>
+      <button id="btn-pause-settings" class="btn btn-ghost btn-full">Settings</button>
+      <button id="btn-quit" class="btn btn-danger btn-full">Quit to Menu</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="panel-card">
+      <h2 class="panel-title gameover-title">Game Over</h2>
+      <div class="go-stats">
+        <div class="go-stat"><span class="hud-label">SCORE</span><span id="go-score" class="go-value">0</span></div>
+        <div class="go-stat"><span class="hud-label">BEST</span><span id="go-best" class="go-value">0</span></div>
+        <div class="go-stat"><span class="hud-label">WAVE</span><span id="go-wave" class="go-value">1</span></div>
+      </div>
+      <div id="go-newbest" class="new-best hidden">★ New Best! ★</div>
+      <button id="btn-retry" class="btn btn-primary btn-full">↻ &nbsp;Retry</button>
+      <button id="btn-go-menu" class="btn btn-ghost btn-full">Main Menu</button>
+    </div>
+  </div>
+
+  <div id="touch-controls" class="touch-controls hidden">
+    <div id="joystick" class="joystick"><div id="joystick-knob" class="joystick-knob"></div></div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
